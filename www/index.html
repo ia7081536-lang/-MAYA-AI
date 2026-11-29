@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAYA AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080d19;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  text-align: center;
+  background: #111c31;
+  border-bottom: 1px solid #263b60;
+}
+h1 { color: #42e8ff; margin: 5px; }
+header p { color: #9baec9; }
+.status { color: #35e69a; }
+.chat {
+  padding: 18px;
+  height: 65vh;
+  overflow-y: auto;
+}
+.message {
+  background: #172640;
+  padding: 14px;
+  border-radius: 14px;
+  margin: 12px 0;
+  line-height: 1.5;
+}
+.user {
+  background: #075b83;
+  margin-left: 35px;
+}
+.input-area {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 14px;
+  background: #111c31;
+  display: flex;
+  gap: 8px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #34506f;
+  border-radius: 12px;
+  background: #080d19;
+  color: white;
+  font-size: 16px;
+}
+button {
+  background: #087dba;
+  color: white;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ MAYA AI</h1>
+<p>Your Personal AI Assistant</p>
+<span class="status">● System Ready</span>
+</header>
+
+<div class="chat" id="chat">
+<div class="message">
+<b>MAYA AI</b><br>
+Assalam-o-Alaikum! Main MAYA hoon.
+Aap ki assistant.
+</div>
+</div>
+
+<div class="input-area">
+<input id="msg" placeholder="Message MAYA...">
+<button onclick="sendMessage()">Send</button>
+</div>
+
+<script>
+function sendMessage() {
+  let input = document.getElementById("msg");
+  let text = input.value.trim();
+  if (!text) return;
+
+  let chat = document.getElementById("chat");
+  let message = document.createElement("div");
+  message.className = "message user";
+  message.textContent = text;
+  chat.appendChild(message);
+
+  let reply = document.createElement("div");
+  reply.className = "message";
+  reply.textContent = "MAYA ka AI server abhi connect hona baqi hai.";
+  chat.appendChild(reply);
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
